@@ -30,8 +30,8 @@ class SecurityAgent:
         self,
         collector: TelemetryCollector,
         incident_dir: str = "logs",
-        high_threshold: float = 0.75,
-        mid_threshold: float = 0.45,
+        high_threshold: float = 0.60,
+        mid_threshold: float = 0.35,
     ) -> None:
         self.collector = collector
         self.incident_dir = incident_dir
@@ -49,8 +49,10 @@ class SecurityAgent:
         # Probe interval: smaller interval => more suspicious.
         # Map interval in [0, 100] to a 0..1 suspicion curve.
         interval_susp = 0.0
-        if t.probe_interval_ms <= 100.0:
-            interval_susp = 1.0 - (t.probe_interval_ms / 100.0)
+        # On Windows we infer periodicity from coarse sampling, so treat
+        # larger intervals as still suspicious.
+        if t.probe_interval_ms <= 500.0:
+            interval_susp = 1.0 - (t.probe_interval_ms / 500.0)
 
         score = (
             0.34 * cache
@@ -92,9 +94,29 @@ class SecurityAgent:
         """
         Observe -> Reason -> Act -> Verify (prototype).
         """
-        telemetry = self.collector.collect()
+        # Keep runtime reasonable on Windows by limiting process scan/ranking.
+        telemetry = self.collector.collect(max_processes=5)
         if not telemetry:
             return None
+
+        # Score all candidates so we can explain/debug why a target was chosen.
+        scored_candidates: List[Dict[str, Any]] = []
+        for t in telemetry:
+            score, scoring_reason = self._score_threat(t)
+            scored_candidates.append(
+                {
+                    "pid": t.pid,
+                    "name": t.name,
+                    "score": score,
+                    "scoring_reason": scoring_reason,
+                    "probe_interval_ms": t.probe_interval_ms,
+                    "cpu_percent": t.cpu_percent,
+                    "cache_miss_rate": t.cache_miss_rate,
+                    "rdtsc_tight_loop_score": t.rdtsc_tight_loop_score,
+                    "prime_probe_behavior_score": t.prime_probe_behavior_score,
+                }
+            )
+        scored_candidates.sort(key=lambda x: x["score"], reverse=True)
 
         target = self._pick_target(telemetry)
         if target is None:
@@ -114,6 +136,7 @@ class SecurityAgent:
                 "name": target.name,
                 "cmdline": cmdline_preview,
             },
+            "top_candidates": scored_candidates[:8],
             "telemetry": {
                 "cache_miss_rate": target.cache_miss_rate,
                 "probe_interval_ms": target.probe_interval_ms,
@@ -137,7 +160,7 @@ class SecurityAgent:
             still_running = psutil.pid_exists(pid)
             verify_result["pid_present"] = bool(still_running)
             if still_running:
-                verify_telemetry = self.collector.collect(max_processes=20)
+                verify_telemetry = self.collector.collect(max_processes=6)
                 verify_target = next((t for t in verify_telemetry if t.pid == pid), None)
                 if verify_target is not None:
                     verify_score, _ = self._score_threat(verify_target)

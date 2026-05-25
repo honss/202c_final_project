@@ -2,7 +2,7 @@
 
 This project demonstrates **agentic AI for endpoint security** by building a small system that:
 
-- **observes** endpoint signals (process behavior + simulated side-channel indicators for the initial prototype)
+- **observes** Windows endpoint signals (process behavior proxies for cache-probing-like activity)
 - **reasons** about whether a process looks like a side-channel probing activity
 - **responds** by alerting and (optionally) containing/killing the suspicious process
 - **verifies** by re-checking telemetry after a response
@@ -15,7 +15,7 @@ The initial scaffold includes:
 - A **security agent** that turns telemetry into a threat score + recommended action.
 - A **simulated cache-timing attacker** process you can run to trigger detections.
 
-The initial implementation is designed to be **demo-friendly** on your local machine. Later you can replace the simulated indicators with real signals (e.g., `perf` / eBPF counters on Linux or WSL2).
+The current implementation is **Windows-only** and demo-friendly. It uses behavior proxies (CPU burstiness, low I/O tight loops, memory churn, periodicity) rather than direct per-process hardware cache counters.
 
 ## Quick start
 
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 ### 2) Terminal A: run the simulated attacker
 
 ```bash
-python -m src.attacks.cache_probe_sim
+python -m src.attacks.cache_probe_sim --duration-sec 60 --buffer-mb 96 --round-ms 220 --sleep-ms 40
 ```
 
 ### 3) Terminal B: run the monitor
@@ -41,11 +41,22 @@ python -m src.main --mode monitor
 
 You should see the agent:
 - identify the attacker process as suspicious
-- recommend a response
+- recommend a response (`alert` / `contain` / `kill` depending on score)
+
+For a single JSON decision (including top scored candidates):
+
+```bash
+python -m src.main --mode once
+```
+
+## Notes
+
+- `contain` is best-effort on Windows (process priority lowering may fail for privileged/system processes).
+- Incident artifacts are written to `logs/incident_*.json`.
 
 ## Next steps (when you’re ready)
 
-- Replace simulated telemetry with real cache/perf counter signals (Linux/WSL2).
+- Integrate ETW-based telemetry for stronger Windows-native signals.
 - Add an incident report artifact (JSON) and a simple web/CLI view.
 - Add an optional “contain only” mode (priority capping / cgroup-like behavior).
 
