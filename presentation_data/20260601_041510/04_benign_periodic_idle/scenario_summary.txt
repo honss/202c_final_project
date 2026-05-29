@@ -1,0 +1,10 @@
+Scenario: 04_benign_periodic_idle
+Expected workload marker: benign_periodic_sim
+Workload visible in telemetry: False
+Agent targeted expected workload: False
+Target: pid=4248 name=MsMpEng.exe
+Score: 0.15093300988524747
+Workload score (if in candidates): None
+Rule action: alert -> Chosen: contain (llm)
+Detected cache_probe_sim as target: False
+LLM rationale: The processes have low scores indicating low risk, and containing is preferred over killing unless there is a clear high risk. Therefore, containing the processes is the appropriate action.

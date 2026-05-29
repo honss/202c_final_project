@@ -1,0 +1,54 @@
+{
+  "run_id": "20260601_040300",
+  "scenarios": {
+    "baseline": {
+      "scenario": "01_baseline",
+      "target_pid": 13784,
+      "target_name": "chrome.exe",
+      "target_cmdline": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=renderer --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescrip",
+      "score": 0.11066000000000001,
+      "rule_action": "alert",
+      "chosen_action": "contain",
+      "decision_source": "llm",
+      "act_result": false,
+      "verify_pid_present": true,
+      "verify_score": null,
+      "detected_simulated_attacker": false,
+      "llm_rationale": "The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk."
+    },
+    "with_attacker_run1": {
+      "scenario": "02_with_attacker_run1",
+      "target_pid": 12692,
+      "target_name": "python.exe",
+      "target_cmdline": "C:\\Program Files\\Python311\\python.exe -m src.attacks.cache_probe_sim --duration-sec 75 --buffer-mb 96 --stride 64 --round-ms 220 --sleep-ms ",
+      "score": 0.52252,
+      "rule_action": "contain",
+      "chosen_action": "contain",
+      "decision_source": "llm",
+      "act_result": false,
+      "verify_pid_present": true,
+      "verify_score": 0.52732,
+      "detected_simulated_attacker": true,
+      "llm_rationale": "The process 'python.exe' has a moderate score of 0.52252 and high CPU usage at 84.8%, indicating potential suspicious behavior. However, the risk is not clearly high enough to warrant a kill action, so containment is preferred to monitor and assess further."
+    },
+    "with_attacker_run2": {
+      "scenario": "03_with_attacker_run2",
+      "target_pid": 12692,
+      "target_name": "python.exe",
+      "target_cmdline": "C:\\Program Files\\Python311\\python.exe -m src.attacks.cache_probe_sim --duration-sec 75 --buffer-mb 96 --stride 64 --round-ms 220 --sleep-ms ",
+      "score": 0.52468,
+      "rule_action": "contain",
+      "chosen_action": "contain",
+      "decision_source": "llm",
+      "act_result": false,
+      "verify_pid_present": false,
+      "verify_score": null,
+      "detected_simulated_attacker": true,
+      "llm_rationale": "The process 'python.exe' has a moderate score of 0.52468 and high CPU usage at 85.7%, indicating potential suspicious behavior. However, the risk is not clearly high enough to warrant a kill action. Containing the process allows for further investigation while minimizing potential disruption."
+    }
+  },
+  "notes": [
+    "Telemetry uses Windows behavior proxies (CPU burstiness, memory churn, periodicity).",
+    "LLM chooses response action; rules provide default_action and scoring."
+  ]
+}

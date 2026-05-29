@@ -1,0 +1,7 @@
+Scenario: 01_baseline
+Target: pid=13784 name=chrome.exe
+Score: 0.11066000000000001
+Rule action: alert -> Chosen: contain (llm)
+Act success: False
+Detected cache_probe_sim: False
+LLM rationale: The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk.

@@ -1,0 +1,21 @@
+{
+  "scenario": "02_benign_cpu_matrix",
+  "workload_marker": "benign_matrix_sim",
+  "expected_attacker": false,
+  "workload_seen_in_telemetry": false,
+  "workload_process_stats": null,
+  "workload_score_in_candidates": null,
+  "target_pid": 11716,
+  "target_name": "python.exe",
+  "target_cmdline": "C:\\Program Files\\Python311\\python.exe -m src.benign.cpu_matrix_sim --duration-sec 70 --matrix-size 44",
+  "agent_targeted_expected_workload": false,
+  "score": 0.2784216666666667,
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "act_result": false,
+  "verify_pid_present": true,
+  "verify_score": 0.28171,
+  "detected_simulated_attacker": false,
+  "llm_rationale": "The process 'python.exe' has a high CPU usage (99.4%) and a moderate score (0.278), indicating potential abnormal behavior. However, the risk is not clearly high enough to warrant killing the process. Containing it allows for further investigation while minimizing disruption."
+}

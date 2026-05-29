@@ -1,0 +1,1 @@
+{"action":"contain","rationale":"The processes have low scores indicating low risk, and containing is preferred over killing unless there is a clear high risk. Therefore, containing the processes is the appropriate action."}

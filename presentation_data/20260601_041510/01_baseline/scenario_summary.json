@@ -1,0 +1,21 @@
+{
+  "scenario": "01_baseline",
+  "workload_marker": "baseline",
+  "expected_attacker": false,
+  "workload_seen_in_telemetry": false,
+  "workload_process_stats": null,
+  "workload_score_in_candidates": null,
+  "target_pid": 368,
+  "target_name": "chrome.exe",
+  "target_cmdline": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=renderer --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescrip",
+  "agent_targeted_expected_workload": false,
+  "score": 0.07528349168172588,
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "act_result": false,
+  "verify_pid_present": true,
+  "verify_score": 0.05105682153530576,
+  "detected_simulated_attacker": false,
+  "llm_rationale": "The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk."
+}

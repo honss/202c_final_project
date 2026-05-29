@@ -1,0 +1,15 @@
+{
+  "scenario": "01_baseline",
+  "target_pid": 13784,
+  "target_name": "chrome.exe",
+  "target_cmdline": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=renderer --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescrip",
+  "score": 0.11066000000000001,
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "act_result": false,
+  "verify_pid_present": true,
+  "verify_score": null,
+  "detected_simulated_attacker": false,
+  "llm_rationale": "The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk."
+}

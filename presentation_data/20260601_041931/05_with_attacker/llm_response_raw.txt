@@ -1,0 +1,1 @@
+{"action":"contain","rationale":"The process 'python.exe' has a moderate score of 0.5242, indicating potential suspicious behavior, but does not meet the threshold for high risk. Containing it allows for further investigation without terminating the process immediately."}

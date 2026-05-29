@@ -1,0 +1,7 @@
+Scenario: 03_with_attacker_run2
+Target: pid=12692 name=python.exe
+Score: 0.52468
+Rule action: contain -> Chosen: contain (llm)
+Act success: False
+Detected cache_probe_sim: True
+LLM rationale: The process 'python.exe' has a moderate score of 0.52468 and high CPU usage at 85.7%, indicating potential suspicious behavior. However, the risk is not clearly high enough to warrant a kill action. Containing the process allows for further investigation while minimizing potential disruption.

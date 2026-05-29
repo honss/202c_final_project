@@ -1,0 +1,10 @@
+Scenario: 05_with_attacker
+Expected workload marker: cache_probe_sim
+Workload visible in telemetry: True
+Agent targeted expected workload: True
+Target: pid=13840 name=python.exe
+Score: 0.5242
+Workload score (if in candidates): 0.5242
+Rule action: contain -> Chosen: contain (llm)
+Detected cache_probe_sim as target: True
+LLM rationale: The process 'python.exe' has a moderate score of 0.5242, indicating potential suspicious behavior, but does not meet the threshold for high risk. Containing it allows for further investigation without terminating the process immediately.

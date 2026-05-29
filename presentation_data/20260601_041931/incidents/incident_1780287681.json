@@ -1,0 +1,139 @@
+{
+  "event": "agent_decision",
+  "timestamp": 1780287667.9933035,
+  "target": {
+    "pid": 11716,
+    "name": "python.exe",
+    "cmdline": "C:\\Program Files\\Python311\\python.exe -m src.benign.cpu_matrix_sim --duration-sec 70 --matrix-size 44"
+  },
+  "top_candidates": [
+    {
+      "pid": 11716,
+      "name": "python.exe",
+      "score": 0.2784216666666667,
+      "scoring_reason": "score=0.278 (cache_miss_rate=0.000, prime=0.001, rdtsc_loop=0.994, shared_mem=0.397, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 99.4,
+      "cache_miss_rate": 0.0,
+      "rdtsc_tight_loop_score": 0.9940000000000001,
+      "prime_probe_behavior_score": 0.0007499999999999929
+    },
+    {
+      "pid": 368,
+      "name": "chrome.exe",
+      "score": 0.1534926665585344,
+      "scoring_reason": "score=0.153 (cache_miss_rate=0.061, prime=0.015, rdtsc_loop=0.452, shared_mem=0.203, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 46.4,
+      "cache_miss_rate": 0.060777169344611935,
+      "rdtsc_tight_loop_score": 0.4522690818359718,
+      "prime_probe_behavior_score": 0.015194292336152984
+    },
+    {
+      "pid": 13672,
+      "name": "Cursor.exe",
+      "score": 0.09289981904625672,
+      "scoring_reason": "score=0.093 (cache_miss_rate=0.000, prime=0.143, rdtsc_loop=0.188, shared_mem=0.103, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 26.3,
+      "cache_miss_rate": 0.00026553789268557313,
+      "rdtsc_tight_loop_score": 0.18839142860994054,
+      "prime_probe_behavior_score": 0.14331638447317138
+    },
+    {
+      "pid": 1704,
+      "name": "dwm.exe",
+      "score": 0.018839130665107215,
+      "scoring_reason": "score=0.019 (cache_miss_rate=0.000, prime=0.036, rdtsc_loop=0.034, shared_mem=0.013, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 3.4,
+      "cache_miss_rate": 0.00013188262446422682,
+      "rdtsc_tight_loop_score": 0.033989103620274456,
+      "prime_probe_behavior_score": 0.03578297065611606
+    },
+    {
+      "pid": 13452,
+      "name": "conhost.exe",
+      "score": 0.0024933333333333335,
+      "scoring_reason": "score=0.002 (cache_miss_rate=0.000, prime=0.000, rdtsc_loop=0.009, shared_mem=0.003, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 0.9,
+      "cache_miss_rate": 0.0,
+      "rdtsc_tight_loop_score": 0.009000000000000001,
+      "prime_probe_behavior_score": 0.0
+    }
+  ],
+  "telemetry": {
+    "cache_miss_rate": 0.0,
+    "probe_interval_ms": 2000.0,
+    "shared_memory_accesses": 119,
+    "rdtsc_tight_loop_score": 0.9940000000000001,
+    "prime_probe_behavior_score": 0.0007499999999999929,
+    "cpu_percent": 99.4
+  },
+  "score": 0.2784216666666667,
+  "scoring_reason": "score=0.278 (cache_miss_rate=0.000, prime=0.001, rdtsc_loop=0.994, shared_mem=0.397, probe_interval_ms=2000.0)",
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "llm_rationale": "The process 'python.exe' has a high CPU usage (99.4%) and a moderate score (0.278), indicating potential abnormal behavior. However, the risk is not clearly high enough to warrant killing the process. Containing it allows for further investigation while minimizing disruption.",
+  "llm_exchange": {
+    "model": "gpt-4o-mini",
+    "request": {
+      "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+      "user_prompt": {
+        "default_rule_action": "alert",
+        "candidates": [
+          {
+            "pid": 11716,
+            "name": "python.exe",
+            "score": 0.2784216666666667,
+            "scoring_reason": "score=0.278 (cache_miss_rate=0.000, prime=0.001, rdtsc_loop=0.994, shared_mem=0.397, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 99.4,
+            "cache_miss_rate": 0.0,
+            "rdtsc_tight_loop_score": 0.9940000000000001,
+            "prime_probe_behavior_score": 0.0007499999999999929
+          },
+          {
+            "pid": 368,
+            "name": "chrome.exe",
+            "score": 0.1534926665585344,
+            "scoring_reason": "score=0.153 (cache_miss_rate=0.061, prime=0.015, rdtsc_loop=0.452, shared_mem=0.203, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 46.4,
+            "cache_miss_rate": 0.060777169344611935,
+            "rdtsc_tight_loop_score": 0.4522690818359718,
+            "prime_probe_behavior_score": 0.015194292336152984
+          },
+          {
+            "pid": 13672,
+            "name": "Cursor.exe",
+            "score": 0.09289981904625672,
+            "scoring_reason": "score=0.093 (cache_miss_rate=0.000, prime=0.143, rdtsc_loop=0.188, shared_mem=0.103, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 26.3,
+            "cache_miss_rate": 0.00026553789268557313,
+            "rdtsc_tight_loop_score": 0.18839142860994054,
+            "prime_probe_behavior_score": 0.14331638447317138
+          }
+        ],
+        "policy": {
+          "kill_requires_high_confidence": true,
+          "contain_is_preferred_over_kill": true,
+          "alert_if_uncertain": true
+        }
+      }
+    },
+    "response_raw": "{\"action\":\"contain\",\"rationale\":\"The process 'python.exe' has a high CPU usage (99.4%) and a moderate score (0.278), indicating potential abnormal behavior. However, the risk is not clearly high enough to warrant killing the process. Containing it allows for further investigation while minimizing disruption.\"}",
+    "response_parsed": {
+      "action": "contain",
+      "rationale": "The process 'python.exe' has a high CPU usage (99.4%) and a moderate score (0.278), indicating potential abnormal behavior. However, the risk is not clearly high enough to warrant killing the process. Containing it allows for further investigation while minimizing disruption."
+    }
+  },
+  "act_result": false,
+  "verify_result": {
+    "pid_present": true,
+    "verify_score": 0.28171
+  }
+}

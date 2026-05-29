@@ -1,0 +1,10 @@
+Scenario: 01_baseline
+Expected workload marker: baseline
+Workload visible in telemetry: False
+Agent targeted expected workload: False
+Target: pid=368 name=chrome.exe
+Score: 0.07528349168172588
+Workload score (if in candidates): None
+Rule action: alert -> Chosen: contain (llm)
+Detected cache_probe_sim as target: False
+LLM rationale: The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk.

@@ -1,0 +1,47 @@
+{
+  "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+  "user_prompt": {
+    "default_rule_action": "contain",
+    "candidates": [
+      {
+        "pid": 12692,
+        "name": "python.exe",
+        "score": 0.52468,
+        "scoring_reason": "score=0.525 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.857, shared_mem=0.400, probe_interval_ms=400.0)",
+        "probe_interval_ms": 400.0,
+        "cpu_percent": 85.7,
+        "cache_miss_rate": 0.25,
+        "rdtsc_tight_loop_score": 0.857,
+        "prime_probe_behavior_score": 0.7
+      },
+      {
+        "pid": 1704,
+        "name": "dwm.exe",
+        "score": 0.11089373742285932,
+        "scoring_reason": "score=0.111 (cache_miss_rate=0.025, prime=0.163, rdtsc_loop=0.084, shared_mem=0.040, probe_interval_ms=200.0)",
+        "probe_interval_ms": 200.0,
+        "cpu_percent": 8.4,
+        "cache_miss_rate": 0.02489708546023382,
+        "rdtsc_tight_loop_score": 0.08387884006911328,
+        "prime_probe_behavior_score": 0.16268387211458704
+      },
+      {
+        "pid": 13672,
+        "name": "Cursor.exe",
+        "score": 0.05991847494299345,
+        "scoring_reason": "score=0.060 (cache_miss_rate=0.002, prime=0.097, rdtsc_loop=0.114, shared_mem=0.067, probe_interval_ms=800.0)",
+        "probe_interval_ms": 800.0,
+        "cpu_percent": 16.8,
+        "cache_miss_rate": 0.0016317697343504842,
+        "rdtsc_tight_loop_score": 0.1141726884174673,
+        "prime_probe_behavior_score": 0.09729062056329026
+      }
+    ],
+    "policy": {
+      "kill_requires_high_confidence": true,
+      "contain_is_preferred_over_kill": true,
+      "alert_if_uncertain": true
+    }
+  },
+  "user_prompt_json": "{\n  \"default_rule_action\": \"contain\",\n  \"candidates\": [\n    {\n      \"pid\": 12692,\n      \"name\": \"python.exe\",\n      \"score\": 0.52468,\n      \"scoring_reason\": \"score=0.525 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.857, shared_mem=0.400, probe_interval_ms=400.0)\",\n      \"probe_interval_ms\": 400.0,\n      \"cpu_percent\": 85.7,\n      \"cache_miss_rate\": 0.25,\n      \"rdtsc_tight_loop_score\": 0.857,\n      \"prime_probe_behavior_score\": 0.7\n    },\n    {\n      \"pid\": 1704,\n      \"name\": \"dwm.exe\",\n      \"score\": 0.11089373742285932,\n      \"scoring_reason\": \"score=0.111 (cache_miss_rate=0.025, prime=0.163, rdtsc_loop=0.084, shared_mem=0.040, probe_interval_ms=200.0)\",\n      \"probe_interval_ms\": 200.0,\n      \"cpu_percent\": 8.4,\n      \"cache_miss_rate\": 0.02489708546023382,\n      \"rdtsc_tight_loop_score\": 0.08387884006911328,\n      \"prime_probe_behavior_score\": 0.16268387211458704\n    },\n    {\n      \"pid\": 13672,\n      \"name\": \"Cursor.exe\",\n      \"score\": 0.05991847494299345,\n      \"scoring_reason\": \"score=0.060 (cache_miss_rate=0.002, prime=0.097, rdtsc_loop=0.114, shared_mem=0.067, probe_interval_ms=800.0)\",\n      \"probe_interval_ms\": 800.0,\n      \"cpu_percent\": 16.8,\n      \"cache_miss_rate\": 0.0016317697343504842,\n      \"rdtsc_tight_loop_score\": 0.1141726884174673,\n      \"prime_probe_behavior_score\": 0.09729062056329026\n    }\n  ],\n  \"policy\": {\n    \"kill_requires_high_confidence\": true,\n    \"contain_is_preferred_over_kill\": true,\n    \"alert_if_uncertain\": true\n  }\n}"
+}

@@ -1,0 +1,47 @@
+{
+  "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+  "user_prompt": {
+    "default_rule_action": "contain",
+    "candidates": [
+      {
+        "pid": 12692,
+        "name": "python.exe",
+        "score": 0.52252,
+        "scoring_reason": "score=0.523 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.848, shared_mem=0.400, probe_interval_ms=400.0)",
+        "probe_interval_ms": 400.0,
+        "cpu_percent": 84.8,
+        "cache_miss_rate": 0.25,
+        "rdtsc_tight_loop_score": 0.848,
+        "prime_probe_behavior_score": 0.7
+      },
+      {
+        "pid": 9064,
+        "name": "chrome.exe",
+        "score": 0.16203517563016492,
+        "scoring_reason": "score=0.162 (cache_miss_rate=0.344, prime=0.086, rdtsc_loop=0.041, shared_mem=0.130, probe_interval_ms=2000.0)",
+        "probe_interval_ms": 2000.0,
+        "cpu_percent": 4.1,
+        "cache_miss_rate": 0.3437005850243556,
+        "rdtsc_tight_loop_score": 0.04098516123042038,
+        "prime_probe_behavior_score": 0.0859251462560889
+      },
+      {
+        "pid": 368,
+        "name": "chrome.exe",
+        "score": 0.07553074376684095,
+        "scoring_reason": "score=0.076 (cache_miss_rate=0.014, prime=0.075, rdtsc_loop=0.177, shared_mem=0.087, probe_interval_ms=2000.0)",
+        "probe_interval_ms": 2000.0,
+        "cpu_percent": 20.7,
+        "cache_miss_rate": 0.014397840855157365,
+        "rdtsc_tight_loop_score": 0.17657479814098145,
+        "prime_probe_behavior_score": 0.07534946021378934
+      }
+    ],
+    "policy": {
+      "kill_requires_high_confidence": true,
+      "contain_is_preferred_over_kill": true,
+      "alert_if_uncertain": true
+    }
+  },
+  "user_prompt_json": "{\n  \"default_rule_action\": \"contain\",\n  \"candidates\": [\n    {\n      \"pid\": 12692,\n      \"name\": \"python.exe\",\n      \"score\": 0.52252,\n      \"scoring_reason\": \"score=0.523 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.848, shared_mem=0.400, probe_interval_ms=400.0)\",\n      \"probe_interval_ms\": 400.0,\n      \"cpu_percent\": 84.8,\n      \"cache_miss_rate\": 0.25,\n      \"rdtsc_tight_loop_score\": 0.848,\n      \"prime_probe_behavior_score\": 0.7\n    },\n    {\n      \"pid\": 9064,\n      \"name\": \"chrome.exe\",\n      \"score\": 0.16203517563016492,\n      \"scoring_reason\": \"score=0.162 (cache_miss_rate=0.344, prime=0.086, rdtsc_loop=0.041, shared_mem=0.130, probe_interval_ms=2000.0)\",\n      \"probe_interval_ms\": 2000.0,\n      \"cpu_percent\": 4.1,\n      \"cache_miss_rate\": 0.3437005850243556,\n      \"rdtsc_tight_loop_score\": 0.04098516123042038,\n      \"prime_probe_behavior_score\": 0.0859251462560889\n    },\n    {\n      \"pid\": 368,\n      \"name\": \"chrome.exe\",\n      \"score\": 0.07553074376684095,\n      \"scoring_reason\": \"score=0.076 (cache_miss_rate=0.014, prime=0.075, rdtsc_loop=0.177, shared_mem=0.087, probe_interval_ms=2000.0)\",\n      \"probe_interval_ms\": 2000.0,\n      \"cpu_percent\": 20.7,\n      \"cache_miss_rate\": 0.014397840855157365,\n      \"rdtsc_tight_loop_score\": 0.17657479814098145,\n      \"prime_probe_behavior_score\": 0.07534946021378934\n    }\n  ],\n  \"policy\": {\n    \"kill_requires_high_confidence\": true,\n    \"contain_is_preferred_over_kill\": true,\n    \"alert_if_uncertain\": true\n  }\n}"
+}

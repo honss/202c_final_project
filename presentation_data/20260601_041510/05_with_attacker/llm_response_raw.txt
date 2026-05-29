@@ -1,0 +1,1 @@
+{"action":"contain","rationale":"The process 'python.exe' has a high CPU usage (85.8%) and a moderate score (0.52492), indicating potential suspicious behavior. However, the risk is not clearly high enough to warrant a kill action, so containment is the preferred approach to mitigate any potential threats while allowing for further investigation."}

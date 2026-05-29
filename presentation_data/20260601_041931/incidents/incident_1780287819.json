@@ -1,0 +1,139 @@
+{
+  "event": "agent_decision",
+  "timestamp": 1780287809.0723817,
+  "target": {
+    "pid": 13672,
+    "name": "Cursor.exe",
+    "cmdline": "C:\\Program Files\\cursor\\Cursor.exe --type=renderer --user-data-dir=C:\\Users\\Aidan\\AppData\\Roaming\\Cursor --standard-schemes=vscode-webview,v"
+  },
+  "top_candidates": [
+    {
+      "pid": 13672,
+      "name": "Cursor.exe",
+      "score": 0.07646300178943904,
+      "scoring_reason": "score=0.076 (cache_miss_rate=0.001, prime=0.213, rdtsc_loop=0.071, shared_mem=0.037, probe_interval_ms=1000.0)",
+      "probe_interval_ms": 1000.0,
+      "cpu_percent": 9.9,
+      "cache_miss_rate": 0.0005118756586635313,
+      "rdtsc_tight_loop_score": 0.07144221172899191,
+      "prime_probe_behavior_score": 0.21336987147641817
+    },
+    {
+      "pid": 368,
+      "name": "chrome.exe",
+      "score": 0.06834027534932505,
+      "scoring_reason": "score=0.068 (cache_miss_rate=0.000, prime=0.117, rdtsc_loop=0.008, shared_mem=0.000, probe_interval_ms=200.0)",
+      "probe_interval_ms": 200.0,
+      "cpu_percent": 0.8,
+      "cache_miss_rate": 0.0003055696591687201,
+      "rdtsc_tight_loop_score": 0.007999604877197945,
+      "prime_probe_behavior_score": 0.11660183267184683
+    },
+    {
+      "pid": 1704,
+      "name": "dwm.exe",
+      "score": 0.030061348608780947,
+      "scoring_reason": "score=0.030 (cache_miss_rate=0.000, prime=0.092, rdtsc_loop=0.023, shared_mem=0.007, probe_interval_ms=600.0)",
+      "probe_interval_ms": 600.0000000000001,
+      "cpu_percent": 2.3,
+      "cache_miss_rate": 6.595218466611707e-05,
+      "rdtsc_tight_loop_score": 0.023,
+      "prime_probe_behavior_score": 0.09173945461279924
+    },
+    {
+      "pid": 13664,
+      "name": "python.exe",
+      "score": 0.019706666666666664,
+      "scoring_reason": "score=0.020 (cache_miss_rate=0.000, prime=0.000, rdtsc_loop=0.071, shared_mem=0.027, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 7.1,
+      "cache_miss_rate": 0.0,
+      "rdtsc_tight_loop_score": 0.071,
+      "prime_probe_behavior_score": 0.0
+    },
+    {
+      "pid": 13452,
+      "name": "conhost.exe",
+      "score": 0.005706666666666667,
+      "scoring_reason": "score=0.006 (cache_miss_rate=0.000, prime=0.000, rdtsc_loop=0.021, shared_mem=0.007, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 2.1,
+      "cache_miss_rate": 0.0,
+      "rdtsc_tight_loop_score": 0.021,
+      "prime_probe_behavior_score": 0.0
+    }
+  ],
+  "telemetry": {
+    "cache_miss_rate": 0.0005118756586635313,
+    "probe_interval_ms": 1000.0,
+    "shared_memory_accesses": 11,
+    "rdtsc_tight_loop_score": 0.07144221172899191,
+    "prime_probe_behavior_score": 0.21336987147641817,
+    "cpu_percent": 9.9
+  },
+  "score": 0.07646300178943904,
+  "scoring_reason": "score=0.076 (cache_miss_rate=0.001, prime=0.213, rdtsc_loop=0.071, shared_mem=0.037, probe_interval_ms=1000.0)",
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "llm_rationale": "The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk.",
+  "llm_exchange": {
+    "model": "gpt-4o-mini",
+    "request": {
+      "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+      "user_prompt": {
+        "default_rule_action": "alert",
+        "candidates": [
+          {
+            "pid": 13672,
+            "name": "Cursor.exe",
+            "score": 0.07646300178943904,
+            "scoring_reason": "score=0.076 (cache_miss_rate=0.001, prime=0.213, rdtsc_loop=0.071, shared_mem=0.037, probe_interval_ms=1000.0)",
+            "probe_interval_ms": 1000.0,
+            "cpu_percent": 9.9,
+            "cache_miss_rate": 0.0005118756586635313,
+            "rdtsc_tight_loop_score": 0.07144221172899191,
+            "prime_probe_behavior_score": 0.21336987147641817
+          },
+          {
+            "pid": 368,
+            "name": "chrome.exe",
+            "score": 0.06834027534932505,
+            "scoring_reason": "score=0.068 (cache_miss_rate=0.000, prime=0.117, rdtsc_loop=0.008, shared_mem=0.000, probe_interval_ms=200.0)",
+            "probe_interval_ms": 200.0,
+            "cpu_percent": 0.8,
+            "cache_miss_rate": 0.0003055696591687201,
+            "rdtsc_tight_loop_score": 0.007999604877197945,
+            "prime_probe_behavior_score": 0.11660183267184683
+          },
+          {
+            "pid": 1704,
+            "name": "dwm.exe",
+            "score": 0.030061348608780947,
+            "scoring_reason": "score=0.030 (cache_miss_rate=0.000, prime=0.092, rdtsc_loop=0.023, shared_mem=0.007, probe_interval_ms=600.0)",
+            "probe_interval_ms": 600.0000000000001,
+            "cpu_percent": 2.3,
+            "cache_miss_rate": 6.595218466611707e-05,
+            "rdtsc_tight_loop_score": 0.023,
+            "prime_probe_behavior_score": 0.09173945461279924
+          }
+        ],
+        "policy": {
+          "kill_requires_high_confidence": true,
+          "contain_is_preferred_over_kill": true,
+          "alert_if_uncertain": true
+        }
+      }
+    },
+    "response_raw": "{\"action\":\"contain\",\"rationale\":\"The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk.\"}",
+    "response_parsed": {
+      "action": "contain",
+      "rationale": "The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk."
+    }
+  },
+  "act_result": false,
+  "verify_result": {
+    "pid_present": true,
+    "verify_score": 0.082360862612714
+  }
+}

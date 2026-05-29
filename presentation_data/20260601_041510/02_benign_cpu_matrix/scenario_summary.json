@@ -1,0 +1,21 @@
+{
+  "scenario": "02_benign_cpu_matrix",
+  "workload_marker": "benign_matrix_sim",
+  "expected_attacker": false,
+  "workload_seen_in_telemetry": false,
+  "workload_process_stats": null,
+  "workload_score_in_candidates": null,
+  "target_pid": 368,
+  "target_name": "chrome.exe",
+  "target_cmdline": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=renderer --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescrip",
+  "agent_targeted_expected_workload": false,
+  "score": 0.1588689209254295,
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "act_result": false,
+  "verify_pid_present": true,
+  "verify_score": 0.04795501874410451,
+  "detected_simulated_attacker": false,
+  "llm_rationale": "The process 'chrome.exe' has a high CPU usage (60.9%) and a moderate score (0.158), but does not present an immediate high risk. Containing it allows for further investigation without terminating the process, which is preferred in this scenario."
+}

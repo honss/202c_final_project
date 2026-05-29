@@ -1,0 +1,21 @@
+{
+  "scenario": "04_benign_periodic_idle",
+  "workload_marker": "benign_periodic_sim",
+  "expected_attacker": false,
+  "workload_seen_in_telemetry": false,
+  "workload_process_stats": null,
+  "workload_score_in_candidates": null,
+  "target_pid": 13672,
+  "target_name": "Cursor.exe",
+  "target_cmdline": "C:\\Program Files\\cursor\\Cursor.exe --type=renderer --user-data-dir=C:\\Users\\Aidan\\AppData\\Roaming\\Cursor --standard-schemes=vscode-webview,v",
+  "agent_targeted_expected_workload": false,
+  "score": 0.07646300178943904,
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "act_result": false,
+  "verify_pid_present": true,
+  "verify_score": 0.082360862612714,
+  "detected_simulated_attacker": false,
+  "llm_rationale": "The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk."
+}

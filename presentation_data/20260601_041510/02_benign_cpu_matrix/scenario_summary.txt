@@ -1,0 +1,10 @@
+Scenario: 02_benign_cpu_matrix
+Expected workload marker: benign_matrix_sim
+Workload visible in telemetry: False
+Agent targeted expected workload: False
+Target: pid=368 name=chrome.exe
+Score: 0.1588689209254295
+Workload score (if in candidates): None
+Rule action: alert -> Chosen: contain (llm)
+Detected cache_probe_sim as target: False
+LLM rationale: The process 'chrome.exe' has a high CPU usage (60.9%) and a moderate score (0.158), but does not present an immediate high risk. Containing it allows for further investigation without terminating the process, which is preferred in this scenario.

@@ -1,0 +1,139 @@
+{
+  "event": "agent_decision",
+  "timestamp": 1780287852.040362,
+  "target": {
+    "pid": 13840,
+    "name": "python.exe",
+    "cmdline": "C:\\Program Files\\Python311\\python.exe -m src.attacks.cache_probe_sim --duration-sec 70 --buffer-mb 96 --stride 64 --round-ms 220 --sleep-ms "
+  },
+  "top_candidates": [
+    {
+      "pid": 13840,
+      "name": "python.exe",
+      "score": 0.5242,
+      "scoring_reason": "score=0.524 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.855, shared_mem=0.400, probe_interval_ms=400.0)",
+      "probe_interval_ms": 400.0,
+      "cpu_percent": 85.5,
+      "cache_miss_rate": 0.25,
+      "rdtsc_tight_loop_score": 0.855,
+      "prime_probe_behavior_score": 0.7
+    },
+    {
+      "pid": 13672,
+      "name": "Cursor.exe",
+      "score": 0.09676148791160573,
+      "scoring_reason": "score=0.097 (cache_miss_rate=0.000, prime=0.274, rdtsc_loop=0.087, shared_mem=0.047, probe_interval_ms=1000.0)",
+      "probe_interval_ms": 1000.0,
+      "cpu_percent": 12.0,
+      "cache_miss_rate": 0.00015486091195870375,
+      "rdtsc_tight_loop_score": 0.0866688297213242,
+      "prime_probe_behavior_score": 0.274006343852905
+    },
+    {
+      "pid": 1704,
+      "name": "dwm.exe",
+      "score": 0.07977739992436007,
+      "scoring_reason": "score=0.080 (cache_miss_rate=0.000, prime=0.222, rdtsc_loop=0.036, shared_mem=0.013, probe_interval_ms=400.0)",
+      "probe_interval_ms": 400.0,
+      "cpu_percent": 3.6,
+      "cache_miss_rate": 0.00019781306665201385,
+      "rdtsc_tight_loop_score": 0.036000000000000004,
+      "prime_probe_behavior_score": 0.22206465441678866
+    },
+    {
+      "pid": 368,
+      "name": "chrome.exe",
+      "score": 0.040847070839002166,
+      "scoring_reason": "score=0.041 (cache_miss_rate=0.001, prime=0.144, rdtsc_loop=0.011, shared_mem=0.003, probe_interval_ms=800.0)",
+      "probe_interval_ms": 800.0,
+      "cpu_percent": 1.1,
+      "cache_miss_rate": 0.0010571113068724642,
+      "rdtsc_tight_loop_score": 0.01099907522503561,
+      "prime_probe_behavior_score": 0.14428669848970632
+    },
+    {
+      "pid": 13452,
+      "name": "conhost.exe",
+      "score": 0.015381020157857389,
+      "scoring_reason": "score=0.015 (cache_miss_rate=0.000, prime=0.040, rdtsc_loop=0.018, shared_mem=0.007, probe_interval_ms=1600.0)",
+      "probe_interval_ms": 1600.0,
+      "cpu_percent": 1.8,
+      "cache_miss_rate": 0.0,
+      "rdtsc_tight_loop_score": 0.018000000000000002,
+      "prime_probe_behavior_score": 0.03997828265842585
+    }
+  ],
+  "telemetry": {
+    "cache_miss_rate": 0.25,
+    "probe_interval_ms": 400.0,
+    "shared_memory_accesses": 120,
+    "rdtsc_tight_loop_score": 0.855,
+    "prime_probe_behavior_score": 0.7,
+    "cpu_percent": 85.5
+  },
+  "score": 0.5242,
+  "scoring_reason": "score=0.524 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.855, shared_mem=0.400, probe_interval_ms=400.0)",
+  "rule_action": "contain",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "llm_rationale": "The process 'python.exe' has a moderate score of 0.5242, indicating potential suspicious behavior, but does not meet the threshold for high risk. Containing it allows for further investigation without terminating the process immediately.",
+  "llm_exchange": {
+    "model": "gpt-4o-mini",
+    "request": {
+      "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+      "user_prompt": {
+        "default_rule_action": "contain",
+        "candidates": [
+          {
+            "pid": 13840,
+            "name": "python.exe",
+            "score": 0.5242,
+            "scoring_reason": "score=0.524 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.855, shared_mem=0.400, probe_interval_ms=400.0)",
+            "probe_interval_ms": 400.0,
+            "cpu_percent": 85.5,
+            "cache_miss_rate": 0.25,
+            "rdtsc_tight_loop_score": 0.855,
+            "prime_probe_behavior_score": 0.7
+          },
+          {
+            "pid": 13672,
+            "name": "Cursor.exe",
+            "score": 0.09676148791160573,
+            "scoring_reason": "score=0.097 (cache_miss_rate=0.000, prime=0.274, rdtsc_loop=0.087, shared_mem=0.047, probe_interval_ms=1000.0)",
+            "probe_interval_ms": 1000.0,
+            "cpu_percent": 12.0,
+            "cache_miss_rate": 0.00015486091195870375,
+            "rdtsc_tight_loop_score": 0.0866688297213242,
+            "prime_probe_behavior_score": 0.274006343852905
+          },
+          {
+            "pid": 1704,
+            "name": "dwm.exe",
+            "score": 0.07977739992436007,
+            "scoring_reason": "score=0.080 (cache_miss_rate=0.000, prime=0.222, rdtsc_loop=0.036, shared_mem=0.013, probe_interval_ms=400.0)",
+            "probe_interval_ms": 400.0,
+            "cpu_percent": 3.6,
+            "cache_miss_rate": 0.00019781306665201385,
+            "rdtsc_tight_loop_score": 0.036000000000000004,
+            "prime_probe_behavior_score": 0.22206465441678866
+          }
+        ],
+        "policy": {
+          "kill_requires_high_confidence": true,
+          "contain_is_preferred_over_kill": true,
+          "alert_if_uncertain": true
+        }
+      }
+    },
+    "response_raw": "{\"action\":\"contain\",\"rationale\":\"The process 'python.exe' has a moderate score of 0.5242, indicating potential suspicious behavior, but does not meet the threshold for high risk. Containing it allows for further investigation without terminating the process immediately.\"}",
+    "response_parsed": {
+      "action": "contain",
+      "rationale": "The process 'python.exe' has a moderate score of 0.5242, indicating potential suspicious behavior, but does not meet the threshold for high risk. Containing it allows for further investigation without terminating the process immediately."
+    }
+  },
+  "act_result": false,
+  "verify_result": {
+    "pid_present": true,
+    "verify_score": 0.52156
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+  "user_prompt": {
+    "default_rule_action": "alert",
+    "candidates": [
+      {
+        "pid": 4248,
+        "name": "MsMpEng.exe",
+        "score": 0.13808142267766832,
+        "scoring_reason": "score=0.138 (cache_miss_rate=0.000, prime=0.043, rdtsc_loop=0.453, shared_mem=0.180, probe_interval_ms=2000.0)",
+        "probe_interval_ms": 2000.0,
+        "cpu_percent": 45.3,
+        "cache_miss_rate": 0.0002874634016502529,
+        "rdtsc_tight_loop_score": 0.45299999999999996,
+        "prime_probe_behavior_score": 0.043321865850412575
+      },
+      {
+        "pid": 11300,
+        "name": "chrome.exe",
+        "score": 0.10789225996392696,
+        "scoring_reason": "score=0.108 (cache_miss_rate=0.227, prime=0.057, rdtsc_loop=0.030, shared_mem=0.087, probe_interval_ms=2000.0)",
+        "probe_interval_ms": 2000.0,
+        "cpu_percent": 3.0,
+        "cache_miss_rate": 0.22722563712963603,
+        "rdtsc_tight_loop_score": 0.02999670941565703,
+        "prime_probe_behavior_score": 0.05680640928240901
+      },
+      {
+        "pid": 1704,
+        "name": "dwm.exe",
+        "score": 0.09339426258837216,
+        "scoring_reason": "score=0.093 (cache_miss_rate=0.000, prime=0.147, rdtsc_loop=0.069, shared_mem=0.027, probe_interval_ms=200.0)",
+        "probe_interval_ms": 200.0,
+        "cpu_percent": 6.9,
+        "cache_miss_rate": 0.0001977261492832427,
+        "rdtsc_tight_loop_score": 0.06899981881115053,
+        "prime_probe_behavior_score": 0.14654004813951185
+      }
+    ],
+    "policy": {
+      "kill_requires_high_confidence": true,
+      "contain_is_preferred_over_kill": true,
+      "alert_if_uncertain": true
+    }
+  },
+  "user_prompt_json": "{\n  \"default_rule_action\": \"alert\",\n  \"candidates\": [\n    {\n      \"pid\": 4248,\n      \"name\": \"MsMpEng.exe\",\n      \"score\": 0.13808142267766832,\n      \"scoring_reason\": \"score=0.138 (cache_miss_rate=0.000, prime=0.043, rdtsc_loop=0.453, shared_mem=0.180, probe_interval_ms=2000.0)\",\n      \"probe_interval_ms\": 2000.0,\n      \"cpu_percent\": 45.3,\n      \"cache_miss_rate\": 0.0002874634016502529,\n      \"rdtsc_tight_loop_score\": 0.45299999999999996,\n      \"prime_probe_behavior_score\": 0.043321865850412575\n    },\n    {\n      \"pid\": 11300,\n      \"name\": \"chrome.exe\",\n      \"score\": 0.10789225996392696,\n      \"scoring_reason\": \"score=0.108 (cache_miss_rate=0.227, prime=0.057, rdtsc_loop=0.030, shared_mem=0.087, probe_interval_ms=2000.0)\",\n      \"probe_interval_ms\": 2000.0,\n      \"cpu_percent\": 3.0,\n      \"cache_miss_rate\": 0.22722563712963603,\n      \"rdtsc_tight_loop_score\": 0.02999670941565703,\n      \"prime_probe_behavior_score\": 0.05680640928240901\n    },\n    {\n      \"pid\": 1704,\n      \"name\": \"dwm.exe\",\n      \"score\": 0.09339426258837216,\n      \"scoring_reason\": \"score=0.093 (cache_miss_rate=0.000, prime=0.147, rdtsc_loop=0.069, shared_mem=0.027, probe_interval_ms=200.0)\",\n      \"probe_interval_ms\": 200.0,\n      \"cpu_percent\": 6.9,\n      \"cache_miss_rate\": 0.0001977261492832427,\n      \"rdtsc_tight_loop_score\": 0.06899981881115053,\n      \"prime_probe_behavior_score\": 0.14654004813951185\n    }\n  ],\n  \"policy\": {\n    \"kill_requires_high_confidence\": true,\n    \"contain_is_preferred_over_kill\": true,\n    \"alert_if_uncertain\": true\n  }\n}"
+}

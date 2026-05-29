@@ -1,0 +1,10 @@
+Scenario: 05_with_attacker
+Expected workload marker: cache_probe_sim
+Workload visible in telemetry: True
+Agent targeted expected workload: True
+Target: pid=11916 name=python.exe
+Score: 0.52492
+Workload score (if in candidates): 0.52492
+Rule action: contain -> Chosen: contain (llm)
+Detected cache_probe_sim as target: True
+LLM rationale: The process 'python.exe' has a high CPU usage (85.8%) and a moderate score (0.52492), indicating potential suspicious behavior. However, the risk is not clearly high enough to warrant a kill action, so containment is the preferred approach to mitigate any potential threats while allowing for further investigation.

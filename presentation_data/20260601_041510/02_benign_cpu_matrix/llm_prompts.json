@@ -1,0 +1,47 @@
+{
+  "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+  "user_prompt": {
+    "default_rule_action": "alert",
+    "candidates": [
+      {
+        "pid": 368,
+        "name": "chrome.exe",
+        "score": 0.1588689209254295,
+        "scoring_reason": "score=0.159 (cache_miss_rate=0.008, prime=0.032, rdtsc_loop=0.515, shared_mem=0.243, probe_interval_ms=2000.0)",
+        "probe_interval_ms": 2000.0,
+        "cpu_percent": 60.9,
+        "cache_miss_rate": 0.008113554773056048,
+        "rdtsc_tight_loop_score": 0.5149149912875354,
+        "prime_probe_behavior_score": 0.031528388693264006
+      },
+      {
+        "pid": 13672,
+        "name": "Cursor.exe",
+        "score": 0.09811710362702619,
+        "scoring_reason": "score=0.098 (cache_miss_rate=0.005, prime=0.251, rdtsc_loop=0.105, shared_mem=0.060, probe_interval_ms=2000.0)",
+        "probe_interval_ms": 2000.0,
+        "cpu_percent": 14.8,
+        "cache_miss_rate": 0.004568664917792099,
+        "rdtsc_tight_loop_score": 0.10527830973050162,
+        "prime_probe_behavior_score": 0.251142166229448
+      },
+      {
+        "pid": 1704,
+        "name": "dwm.exe",
+        "score": 0.023975704945539276,
+        "scoring_reason": "score=0.024 (cache_miss_rate=0.000, prime=0.042, rdtsc_loop=0.048, shared_mem=0.017, probe_interval_ms=2000.0)",
+        "probe_interval_ms": 2000.0,
+        "cpu_percent": 4.8,
+        "cache_miss_rate": 0.0,
+        "rdtsc_tight_loop_score": 0.04799599282863586,
+        "prime_probe_behavior_score": 0.0415
+      }
+    ],
+    "policy": {
+      "kill_requires_high_confidence": true,
+      "contain_is_preferred_over_kill": true,
+      "alert_if_uncertain": true
+    }
+  },
+  "user_prompt_json": "{\n  \"default_rule_action\": \"alert\",\n  \"candidates\": [\n    {\n      \"pid\": 368,\n      \"name\": \"chrome.exe\",\n      \"score\": 0.1588689209254295,\n      \"scoring_reason\": \"score=0.159 (cache_miss_rate=0.008, prime=0.032, rdtsc_loop=0.515, shared_mem=0.243, probe_interval_ms=2000.0)\",\n      \"probe_interval_ms\": 2000.0,\n      \"cpu_percent\": 60.9,\n      \"cache_miss_rate\": 0.008113554773056048,\n      \"rdtsc_tight_loop_score\": 0.5149149912875354,\n      \"prime_probe_behavior_score\": 0.031528388693264006\n    },\n    {\n      \"pid\": 13672,\n      \"name\": \"Cursor.exe\",\n      \"score\": 0.09811710362702619,\n      \"scoring_reason\": \"score=0.098 (cache_miss_rate=0.005, prime=0.251, rdtsc_loop=0.105, shared_mem=0.060, probe_interval_ms=2000.0)\",\n      \"probe_interval_ms\": 2000.0,\n      \"cpu_percent\": 14.8,\n      \"cache_miss_rate\": 0.004568664917792099,\n      \"rdtsc_tight_loop_score\": 0.10527830973050162,\n      \"prime_probe_behavior_score\": 0.251142166229448\n    },\n    {\n      \"pid\": 1704,\n      \"name\": \"dwm.exe\",\n      \"score\": 0.023975704945539276,\n      \"scoring_reason\": \"score=0.024 (cache_miss_rate=0.000, prime=0.042, rdtsc_loop=0.048, shared_mem=0.017, probe_interval_ms=2000.0)\",\n      \"probe_interval_ms\": 2000.0,\n      \"cpu_percent\": 4.8,\n      \"cache_miss_rate\": 0.0,\n      \"rdtsc_tight_loop_score\": 0.04799599282863586,\n      \"prime_probe_behavior_score\": 0.0415\n    }\n  ],\n  \"policy\": {\n    \"kill_requires_high_confidence\": true,\n    \"contain_is_preferred_over_kill\": true,\n    \"alert_if_uncertain\": true\n  }\n}"
+}

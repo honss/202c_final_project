@@ -1,0 +1,54 @@
+{
+  "model": "gpt-4o-mini",
+  "request": {
+    "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+    "user_prompt": {
+      "default_rule_action": "contain",
+      "candidates": [
+        {
+          "pid": 11916,
+          "name": "python.exe",
+          "score": 0.52492,
+          "scoring_reason": "score=0.525 (cache_miss_rate=0.250, prime=0.700, rdtsc_loop=0.858, shared_mem=0.400, probe_interval_ms=400.0)",
+          "probe_interval_ms": 400.0,
+          "cpu_percent": 85.8,
+          "cache_miss_rate": 0.25,
+          "rdtsc_tight_loop_score": 0.858,
+          "prime_probe_behavior_score": 0.7
+        },
+        {
+          "pid": 368,
+          "name": "chrome.exe",
+          "score": 0.1312062287240065,
+          "scoring_reason": "score=0.131 (cache_miss_rate=0.001, prime=0.332, rdtsc_loop=0.157, shared_mem=0.070, probe_interval_ms=1400.0)",
+          "probe_interval_ms": 1400.0000000000002,
+          "cpu_percent": 18.2,
+          "cache_miss_rate": 0.0005897134990752783,
+          "rdtsc_tight_loop_score": 0.15742614371202207,
+          "prime_probe_behavior_score": 0.33162866016706
+        },
+        {
+          "pid": 1704,
+          "name": "dwm.exe",
+          "score": 0.0981076806104561,
+          "scoring_reason": "score=0.098 (cache_miss_rate=0.000, prime=0.179, rdtsc_loop=0.057, shared_mem=0.020, probe_interval_ms=200.0)",
+          "probe_interval_ms": 200.0,
+          "cpu_percent": 5.7,
+          "cache_miss_rate": 0.0,
+          "rdtsc_tight_loop_score": 0.05699992235167519,
+          "prime_probe_behavior_score": 0.1785680740232848
+        }
+      ],
+      "policy": {
+        "kill_requires_high_confidence": true,
+        "contain_is_preferred_over_kill": true,
+        "alert_if_uncertain": true
+      }
+    }
+  },
+  "response_raw": "{\"action\":\"contain\",\"rationale\":\"The process 'python.exe' has a high CPU usage (85.8%) and a moderate score (0.52492), indicating potential suspicious behavior. However, the risk is not clearly high enough to warrant a kill action, so containment is the preferred approach to mitigate any potential threats while allowing for further investigation.\"}",
+  "response_parsed": {
+    "action": "contain",
+    "rationale": "The process 'python.exe' has a high CPU usage (85.8%) and a moderate score (0.52492), indicating potential suspicious behavior. However, the risk is not clearly high enough to warrant a kill action, so containment is the preferred approach to mitigate any potential threats while allowing for further investigation."
+  }
+}

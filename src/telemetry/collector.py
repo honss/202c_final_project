@@ -181,10 +181,15 @@ class TelemetryCollector:
             if not self._process_is_candidate(p):
                 continue
 
-            # For the demo, always include the controlled probing workload
-            # so we can show detection/response reliably.
+            # For demos, always include controlled test workloads when present.
             cmdline = _safe_get_cmdline(p)
-            if "cache_probe_sim" in cmdline:
+            demo_markers = (
+                "cache_probe_sim",
+                "benign.cpu_matrix_sim",
+                "benign.io_file_sim",
+                "benign.periodic_idle_sim",
+            )
+            if any(marker in cmdline for marker in demo_markers):
                 pinned.append(p)
             else:
                 procs.append(p)

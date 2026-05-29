@@ -1,0 +1,10 @@
+Scenario: 02_benign_cpu_matrix
+Expected workload marker: benign_matrix_sim
+Workload visible in telemetry: False
+Agent targeted expected workload: False
+Target: pid=11716 name=python.exe
+Score: 0.2784216666666667
+Workload score (if in candidates): None
+Rule action: alert -> Chosen: contain (llm)
+Detected cache_probe_sim as target: False
+LLM rationale: The process 'python.exe' has a high CPU usage (99.4%) and a moderate score (0.278), indicating potential abnormal behavior. However, the risk is not clearly high enough to warrant killing the process. Containing it allows for further investigation while minimizing disruption.

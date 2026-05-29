@@ -1,0 +1,43 @@
+{
+  "default_rule_action": "alert",
+  "candidates": [
+    {
+      "pid": 4248,
+      "name": "MsMpEng.exe",
+      "score": 0.14137011484847276,
+      "scoring_reason": "score=0.141 (cache_miss_rate=0.001, prime=0.037, rdtsc_loop=0.469, shared_mem=0.187, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 46.9,
+      "cache_miss_rate": 0.0014529584735952737,
+      "rdtsc_tight_loop_score": 0.469,
+      "prime_probe_behavior_score": 0.03711323961839881
+    },
+    {
+      "pid": 13672,
+      "name": "Cursor.exe",
+      "score": 0.09804601848330585,
+      "scoring_reason": "score=0.098 (cache_miss_rate=0.004, prime=0.251, rdtsc_loop=0.106, shared_mem=0.060, probe_interval_ms=1000.0)",
+      "probe_interval_ms": 1000.0,
+      "cpu_percent": 14.7,
+      "cache_miss_rate": 0.003661085657580812,
+      "rdtsc_tight_loop_score": 0.10618427338256133,
+      "prime_probe_behavior_score": 0.2512193221073602
+    },
+    {
+      "pid": 9404,
+      "name": "python.exe",
+      "score": 0.06845700036392499,
+      "scoring_reason": "score=0.068 (cache_miss_rate=0.034, prime=0.092, rdtsc_loop=0.047, shared_mem=0.217, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 51.6,
+      "cache_miss_rate": 0.03428926389895434,
+      "rdtsc_tight_loop_score": 0.04690909090909091,
+      "prime_probe_behavior_score": 0.09182231597473858
+    }
+  ],
+  "policy": {
+    "kill_requires_high_confidence": true,
+    "contain_is_preferred_over_kill": true,
+    "alert_if_uncertain": true
+  }
+}

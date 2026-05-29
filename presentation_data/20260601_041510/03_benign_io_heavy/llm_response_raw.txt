@@ -1,0 +1,1 @@
+{"action":"contain","rationale":"The process 'MsMpEng.exe' has a relatively low score of 0.138, indicating it is not definitively malicious, but its high CPU usage (45.3%) warrants containment to prevent potential resource abuse while further investigation is conducted."}

@@ -1,0 +1,1 @@
+{"action":"contain","rationale":"The process 'chrome.exe' has a high CPU usage (60.9%) and a moderate score (0.158), but does not present an immediate high risk. Containing it allows for further investigation without terminating the process, which is preferred in this scenario."}

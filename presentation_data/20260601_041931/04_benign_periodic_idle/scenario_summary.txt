@@ -1,0 +1,10 @@
+Scenario: 04_benign_periodic_idle
+Expected workload marker: benign_periodic_sim
+Workload visible in telemetry: False
+Agent targeted expected workload: False
+Target: pid=13672 name=Cursor.exe
+Score: 0.07646300178943904
+Workload score (if in candidates): None
+Rule action: alert -> Chosen: contain (llm)
+Detected cache_probe_sim as target: False
+LLM rationale: The processes have low scores indicating low risk, and containing them is preferred over killing unless there is a clear high risk.

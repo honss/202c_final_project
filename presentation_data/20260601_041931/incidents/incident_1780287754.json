@@ -1,0 +1,139 @@
+{
+  "event": "agent_decision",
+  "timestamp": 1780287741.6475017,
+  "target": {
+    "pid": 4248,
+    "name": "MsMpEng.exe",
+    "cmdline": ""
+  },
+  "top_candidates": [
+    {
+      "pid": 4248,
+      "name": "MsMpEng.exe",
+      "score": 0.14137011484847276,
+      "scoring_reason": "score=0.141 (cache_miss_rate=0.001, prime=0.037, rdtsc_loop=0.469, shared_mem=0.187, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 46.9,
+      "cache_miss_rate": 0.0014529584735952737,
+      "rdtsc_tight_loop_score": 0.469,
+      "prime_probe_behavior_score": 0.03711323961839881
+    },
+    {
+      "pid": 13672,
+      "name": "Cursor.exe",
+      "score": 0.09804601848330585,
+      "scoring_reason": "score=0.098 (cache_miss_rate=0.004, prime=0.251, rdtsc_loop=0.106, shared_mem=0.060, probe_interval_ms=1000.0)",
+      "probe_interval_ms": 1000.0,
+      "cpu_percent": 14.7,
+      "cache_miss_rate": 0.003661085657580812,
+      "rdtsc_tight_loop_score": 0.10618427338256133,
+      "prime_probe_behavior_score": 0.2512193221073602
+    },
+    {
+      "pid": 9404,
+      "name": "python.exe",
+      "score": 0.06845700036392499,
+      "scoring_reason": "score=0.068 (cache_miss_rate=0.034, prime=0.092, rdtsc_loop=0.047, shared_mem=0.217, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 51.6,
+      "cache_miss_rate": 0.03428926389895434,
+      "rdtsc_tight_loop_score": 0.04690909090909091,
+      "prime_probe_behavior_score": 0.09182231597473858
+    },
+    {
+      "pid": 1704,
+      "name": "dwm.exe",
+      "score": 0.03679525981972289,
+      "scoring_reason": "score=0.037 (cache_miss_rate=0.000, prime=0.101, rdtsc_loop=0.038, shared_mem=0.013, probe_interval_ms=600.0)",
+      "probe_interval_ms": 600.0000000000001,
+      "cpu_percent": 3.8,
+      "cache_miss_rate": 6.591957811470006e-05,
+      "rdtsc_tight_loop_score": 0.038,
+      "prime_probe_behavior_score": 0.10122889934550217
+    },
+    {
+      "pid": 368,
+      "name": "chrome.exe",
+      "score": 0.035568576844409706,
+      "scoring_reason": "score=0.036 (cache_miss_rate=0.000, prime=0.118, rdtsc_loop=0.017, shared_mem=0.007, probe_interval_ms=800.0)",
+      "probe_interval_ms": 800.0,
+      "cpu_percent": 1.7,
+      "cache_miss_rate": 7.448847368461891e-05,
+      "rdtsc_tight_loop_score": 0.01699903119137989,
+      "prime_probe_behavior_score": 0.11844929465676574
+    }
+  ],
+  "telemetry": {
+    "cache_miss_rate": 0.0014529584735952737,
+    "probe_interval_ms": 2000.0,
+    "shared_memory_accesses": 56,
+    "rdtsc_tight_loop_score": 0.469,
+    "prime_probe_behavior_score": 0.03711323961839881,
+    "cpu_percent": 46.9
+  },
+  "score": 0.14137011484847276,
+  "scoring_reason": "score=0.141 (cache_miss_rate=0.001, prime=0.037, rdtsc_loop=0.469, shared_mem=0.187, probe_interval_ms=2000.0)",
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "llm_rationale": "The processes have low scores indicating low risk, and the policy prefers containment over killing unless there is a high risk. Containing the processes allows for further investigation without immediate termination.",
+  "llm_exchange": {
+    "model": "gpt-4o-mini",
+    "request": {
+      "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+      "user_prompt": {
+        "default_rule_action": "alert",
+        "candidates": [
+          {
+            "pid": 4248,
+            "name": "MsMpEng.exe",
+            "score": 0.14137011484847276,
+            "scoring_reason": "score=0.141 (cache_miss_rate=0.001, prime=0.037, rdtsc_loop=0.469, shared_mem=0.187, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 46.9,
+            "cache_miss_rate": 0.0014529584735952737,
+            "rdtsc_tight_loop_score": 0.469,
+            "prime_probe_behavior_score": 0.03711323961839881
+          },
+          {
+            "pid": 13672,
+            "name": "Cursor.exe",
+            "score": 0.09804601848330585,
+            "scoring_reason": "score=0.098 (cache_miss_rate=0.004, prime=0.251, rdtsc_loop=0.106, shared_mem=0.060, probe_interval_ms=1000.0)",
+            "probe_interval_ms": 1000.0,
+            "cpu_percent": 14.7,
+            "cache_miss_rate": 0.003661085657580812,
+            "rdtsc_tight_loop_score": 0.10618427338256133,
+            "prime_probe_behavior_score": 0.2512193221073602
+          },
+          {
+            "pid": 9404,
+            "name": "python.exe",
+            "score": 0.06845700036392499,
+            "scoring_reason": "score=0.068 (cache_miss_rate=0.034, prime=0.092, rdtsc_loop=0.047, shared_mem=0.217, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 51.6,
+            "cache_miss_rate": 0.03428926389895434,
+            "rdtsc_tight_loop_score": 0.04690909090909091,
+            "prime_probe_behavior_score": 0.09182231597473858
+          }
+        ],
+        "policy": {
+          "kill_requires_high_confidence": true,
+          "contain_is_preferred_over_kill": true,
+          "alert_if_uncertain": true
+        }
+      }
+    },
+    "response_raw": "{\"action\":\"contain\",\"rationale\":\"The processes have low scores indicating low risk, and the policy prefers containment over killing unless there is a high risk. Containing the processes allows for further investigation without immediate termination.\"}",
+    "response_parsed": {
+      "action": "contain",
+      "rationale": "The processes have low scores indicating low risk, and the policy prefers containment over killing unless there is a high risk. Containing the processes allows for further investigation without immediate termination."
+    }
+  },
+  "act_result": false,
+  "verify_result": {
+    "pid_present": true,
+    "verify_score": 0.1261083853083853
+  }
+}

@@ -128,14 +128,25 @@ class SecurityAgent:
         decision_source = "rules"
         llm_rationale = ""
 
+        capture_exchange = os.getenv("CAPTURE_LLM_EXCHANGE", "").strip() in ("1", "true", "yes")
         llm_decision = llm_choose_action(
             scored_candidates=scored_candidates,
             default_action=rule_action,
+            include_exchange=capture_exchange,
         )
         if llm_decision is not None:
             action = llm_decision["action"]
-            decision_source = "llm"
+            if llm_decision.get("fallback"):
+                decision_source = "rules_fallback"
+            else:
+                decision_source = "llm"
             llm_rationale = llm_decision["rationale"]
+            if "llm_exchange" in llm_decision:
+                agent_plan_exchange = llm_decision["llm_exchange"]
+            else:
+                agent_plan_exchange = None
+        else:
+            agent_plan_exchange = None
 
         pid = target.pid
         cmdline_preview = target.cmdline[:140]
@@ -165,6 +176,8 @@ class SecurityAgent:
         }
         if llm_rationale:
             agent_plan["llm_rationale"] = llm_rationale
+        if agent_plan_exchange is not None:
+            agent_plan["llm_exchange"] = agent_plan_exchange
 
         # Act
         acted = respond(action=action, pid=pid)

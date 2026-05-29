@@ -1,0 +1,14 @@
+{
+  "pid": 11916,
+  "name": "python.exe",
+  "cmdline": "C:\\Program Files\\Python311\\python.exe -m src.attacks.cache_probe_sim --duration-sec 70 --buffer-mb 96 --stride 64 --round-ms 220 --sleep-ms 40",
+  "cache_miss_rate": 0.25,
+  "probe_interval_ms": 400.0,
+  "shared_memory_accesses": 120,
+  "rdtsc_tight_loop_score": 0.8340000000000001,
+  "prime_probe_behavior_score": 0.7,
+  "cpu_percent": 83.4,
+  "io_read_bytes_per_sec": 0.0,
+  "io_write_bytes_per_sec": 0.0,
+  "suspicious_shared_object": "cache_probe_sim_marker"
+}

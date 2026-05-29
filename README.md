@@ -67,6 +67,24 @@ For a single JSON decision (including top scored candidates):
 python -m src.main --mode once
 ```
 
+### Presentation demo (baseline + benign workloads + attacker)
+
+Runs all scenarios and saves stats, LLM prompts, and outputs under `presentation_data/<run_id>/`:
+
+```bash
+python scripts/run_presentation_demo.py
+```
+
+Benign test processes (for comparison):
+
+```bash
+python -m src.benign.cpu_matrix_sim --duration-sec 60
+python -m src.benign.io_file_sim --duration-sec 60
+python -m src.benign.periodic_idle_sim --duration-sec 60
+
+Each appears in telemetry by module name (e.g. `benign.cpu_matrix_sim` in the process cmdline).
+```
+
 ## Notes
 
 - `contain` is best-effort on Windows (process priority lowering may fail for privileged/system processes).

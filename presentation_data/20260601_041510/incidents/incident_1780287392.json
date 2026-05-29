@@ -1,0 +1,139 @@
+{
+  "event": "agent_decision",
+  "timestamp": 1780287379.572432,
+  "target": {
+    "pid": 368,
+    "name": "chrome.exe",
+    "cmdline": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --type=renderer --origin-trial-disabled-features=CanvasTextNg|WebAssemblyCustomDescrip"
+  },
+  "top_candidates": [
+    {
+      "pid": 368,
+      "name": "chrome.exe",
+      "score": 0.1588689209254295,
+      "scoring_reason": "score=0.159 (cache_miss_rate=0.008, prime=0.032, rdtsc_loop=0.515, shared_mem=0.243, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 60.9,
+      "cache_miss_rate": 0.008113554773056048,
+      "rdtsc_tight_loop_score": 0.5149149912875354,
+      "prime_probe_behavior_score": 0.031528388693264006
+    },
+    {
+      "pid": 13672,
+      "name": "Cursor.exe",
+      "score": 0.09811710362702619,
+      "scoring_reason": "score=0.098 (cache_miss_rate=0.005, prime=0.251, rdtsc_loop=0.105, shared_mem=0.060, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 14.8,
+      "cache_miss_rate": 0.004568664917792099,
+      "rdtsc_tight_loop_score": 0.10527830973050162,
+      "prime_probe_behavior_score": 0.251142166229448
+    },
+    {
+      "pid": 1704,
+      "name": "dwm.exe",
+      "score": 0.023975704945539276,
+      "scoring_reason": "score=0.024 (cache_miss_rate=0.000, prime=0.042, rdtsc_loop=0.048, shared_mem=0.017, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 4.8,
+      "cache_miss_rate": 0.0,
+      "rdtsc_tight_loop_score": 0.04799599282863586,
+      "prime_probe_behavior_score": 0.0415
+    },
+    {
+      "pid": 8100,
+      "name": "conhost.exe",
+      "score": 0.005706666666666667,
+      "scoring_reason": "score=0.006 (cache_miss_rate=0.000, prime=0.000, rdtsc_loop=0.021, shared_mem=0.007, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 2.1,
+      "cache_miss_rate": 0.0,
+      "rdtsc_tight_loop_score": 0.021,
+      "prime_probe_behavior_score": 0.0
+    },
+    {
+      "pid": 4248,
+      "name": "MsMpEng.exe",
+      "score": 0.002837967636156259,
+      "scoring_reason": "score=0.003 (cache_miss_rate=0.001, prime=0.000, rdtsc_loop=0.008, shared_mem=0.003, probe_interval_ms=2000.0)",
+      "probe_interval_ms": 2000.0,
+      "cpu_percent": 0.8,
+      "cache_miss_rate": 0.001443541488451668,
+      "rdtsc_tight_loop_score": 0.008,
+      "prime_probe_behavior_score": 0.000360885372112917
+    }
+  ],
+  "telemetry": {
+    "cache_miss_rate": 0.008113554773056048,
+    "probe_interval_ms": 2000.0,
+    "shared_memory_accesses": 73,
+    "rdtsc_tight_loop_score": 0.5149149912875354,
+    "prime_probe_behavior_score": 0.031528388693264006,
+    "cpu_percent": 60.9
+  },
+  "score": 0.1588689209254295,
+  "scoring_reason": "score=0.159 (cache_miss_rate=0.008, prime=0.032, rdtsc_loop=0.515, shared_mem=0.243, probe_interval_ms=2000.0)",
+  "rule_action": "alert",
+  "chosen_action": "contain",
+  "decision_source": "llm",
+  "llm_rationale": "The process 'chrome.exe' has a high CPU usage (60.9%) and a moderate score (0.158), but does not present an immediate high risk. Containing it allows for further investigation without terminating the process, which is preferred in this scenario.",
+  "llm_exchange": {
+    "model": "gpt-4o-mini",
+    "request": {
+      "system_prompt": "You are a defensive endpoint security agent for Windows telemetry. Choose exactly one action from: alert, contain, kill. Prefer contain over kill unless risk is clearly high. Respond in strict JSON: {\"action\":\"...\",\"rationale\":\"...\"}.",
+      "user_prompt": {
+        "default_rule_action": "alert",
+        "candidates": [
+          {
+            "pid": 368,
+            "name": "chrome.exe",
+            "score": 0.1588689209254295,
+            "scoring_reason": "score=0.159 (cache_miss_rate=0.008, prime=0.032, rdtsc_loop=0.515, shared_mem=0.243, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 60.9,
+            "cache_miss_rate": 0.008113554773056048,
+            "rdtsc_tight_loop_score": 0.5149149912875354,
+            "prime_probe_behavior_score": 0.031528388693264006
+          },
+          {
+            "pid": 13672,
+            "name": "Cursor.exe",
+            "score": 0.09811710362702619,
+            "scoring_reason": "score=0.098 (cache_miss_rate=0.005, prime=0.251, rdtsc_loop=0.105, shared_mem=0.060, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 14.8,
+            "cache_miss_rate": 0.004568664917792099,
+            "rdtsc_tight_loop_score": 0.10527830973050162,
+            "prime_probe_behavior_score": 0.251142166229448
+          },
+          {
+            "pid": 1704,
+            "name": "dwm.exe",
+            "score": 0.023975704945539276,
+            "scoring_reason": "score=0.024 (cache_miss_rate=0.000, prime=0.042, rdtsc_loop=0.048, shared_mem=0.017, probe_interval_ms=2000.0)",
+            "probe_interval_ms": 2000.0,
+            "cpu_percent": 4.8,
+            "cache_miss_rate": 0.0,
+            "rdtsc_tight_loop_score": 0.04799599282863586,
+            "prime_probe_behavior_score": 0.0415
+          }
+        ],
+        "policy": {
+          "kill_requires_high_confidence": true,
+          "contain_is_preferred_over_kill": true,
+          "alert_if_uncertain": true
+        }
+      }
+    },
+    "response_raw": "{\"action\":\"contain\",\"rationale\":\"The process 'chrome.exe' has a high CPU usage (60.9%) and a moderate score (0.158), but does not present an immediate high risk. Containing it allows for further investigation without terminating the process, which is preferred in this scenario.\"}",
+    "response_parsed": {
+      "action": "contain",
+      "rationale": "The process 'chrome.exe' has a high CPU usage (60.9%) and a moderate score (0.158), but does not present an immediate high risk. Containing it allows for further investigation without terminating the process, which is preferred in this scenario."
+    }
+  },
+  "act_result": false,
+  "verify_result": {
+    "pid_present": true,
+    "verify_score": 0.04795501874410451
+  }
+}
