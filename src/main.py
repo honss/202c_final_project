@@ -5,6 +5,8 @@ import json
 import time
 from typing import Optional
 
+from dotenv import load_dotenv
+
 from src.agent.security_agent import SecurityAgent
 from src.telemetry.collector import TelemetryCollector
 
@@ -47,6 +49,7 @@ def run_once() -> None:
 
 
 def main() -> None:
+    load_dotenv()
     args = build_arg_parser().parse_args()
     if args.mode == "once":
         run_once()

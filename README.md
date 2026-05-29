@@ -27,6 +27,24 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+Create a local `.env` file from the template and add your key:
+
+```bash
+copy .env.example .env
+```
+
+Then edit `.env` and set:
+
+```bash
+OPENAI_API_KEY=...
+```
+
+`.env` is ignored by Git, so your key stays local.
+
+When `OPENAI_API_KEY` is present, the agent uses an LLM decision step for
+action selection (`alert`/`contain`/`kill`) and falls back to rule-based
+logic if the API call fails.
+
 ### 2) Terminal A: run the simulated attacker
 
 ```bash

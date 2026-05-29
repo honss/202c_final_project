@@ -3,14 +3,14 @@ from __future__ import annotations
 import json
 import os
 import time
-from dataclasses import asdict
 from typing import Any, Dict, List, Optional, Tuple
 
 import psutil
 
 from src.telemetry.collector import TelemetryCollector
-from src.telemetry.models import AgentAction, ProcessTelemetry
+from src.telemetry.models import ProcessTelemetry
 
+from .llm_decider import llm_choose_action
 from .response import respond
 
 
@@ -123,7 +123,19 @@ class SecurityAgent:
             return None
 
         score, scoring_reason = self._score_threat(target)
-        action = self._choose_action(score)
+        rule_action = self._choose_action(score)
+        action = rule_action
+        decision_source = "rules"
+        llm_rationale = ""
+
+        llm_decision = llm_choose_action(
+            scored_candidates=scored_candidates,
+            default_action=rule_action,
+        )
+        if llm_decision is not None:
+            action = llm_decision["action"]
+            decision_source = "llm"
+            llm_rationale = llm_decision["rationale"]
 
         pid = target.pid
         cmdline_preview = target.cmdline[:140]
@@ -147,8 +159,12 @@ class SecurityAgent:
             },
             "score": score,
             "scoring_reason": scoring_reason,
+            "rule_action": rule_action,
             "chosen_action": action,
+            "decision_source": decision_source,
         }
+        if llm_rationale:
+            agent_plan["llm_rationale"] = llm_rationale
 
         # Act
         acted = respond(action=action, pid=pid)
